@@ -26,11 +26,11 @@ All contributions must strictly adhere to our core architectural invariants:
 
 ### 2. Plan D Local Development Workflow
 
-In accordance with our cross-system architecture (Plan D), the local git repository at `C:\_Local_DEV\repos\app-rotator` serves as the authoritative **Source of Truth**. Development, testing, and commits must take place exclusively in the canonical local clone. Cloud mirrors (e.g. OneDrive) serve solely as gitless read projections.
+In accordance with our cross-system architecture (Plan D), the local git repository at `<LOCAL_DEV_REPOS>/app-rotator` serves as the authoritative **Source of Truth**. Development, testing, and commits must take place exclusively in the canonical local clone. Cloud mirrors (e.g. OneDrive) serve solely as gitless read projections.
 
 ```bash
 # Navigate to the canonical local clone
-cd C:\_Local_DEV\repos\app-rotator
+cd <LOCAL_DEV_REPOS>/app-rotator
 
 # Verify git status and branch
 git status
@@ -90,11 +90,11 @@ Alle Beiträge müssen unsere verbindlichen Kern-Invarianten strikt einhalten:
 
 ### 2. Plan D Lokaler Entwicklungs-Workflow
 
-Gemäß unserer systemweiten Architektur (Plan D) ist das lokale Git-Repository unter `C:\_Local_DEV\repos\app-rotator` die verbindliche **Source of Truth**. Entwicklung, Tests und Commits finden ausschließlich im kanonischen Klon statt. Cloud-Spiegel (z. B. OneDrive) dienen rein als gitlose Leseprojektionen.
+Gemäß unserer systemweiten Architektur (Plan D) ist das lokale Git-Repository unter `<LOCAL_DEV_REPOS>/app-rotator` die verbindliche **Source of Truth**. Entwicklung, Tests und Commits finden ausschließlich im kanonischen Klon statt. Cloud-Spiegel (z. B. OneDrive) dienen rein als gitlose Leseprojektionen.
 
 ```bash
 # In den kanonischen lokalen Klon wechseln
-cd C:\_Local_DEV\repos\app-rotator
+cd <LOCAL_DEV_REPOS>/app-rotator
 
 # Git-Status und Branch prüfen
 git status

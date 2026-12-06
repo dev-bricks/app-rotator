@@ -18,7 +18,7 @@
 <p align="center">
   <a href="https://github.com/dev-bricks/app-rotator/actions/workflows/tests.yml"><img src="https://github.com/dev-bricks/app-rotator/actions/workflows/tests.yml/badge.svg?branch=master" alt="CI"></a>
   <a href="https://github.com/dev-bricks/app-rotator/releases"><img src="https://img.shields.io/badge/version-0.2.3-blue.svg" alt="Version 0.2.3"></a>
-  <a href="https://github.com/dev-bricks/app-rotator"><img src="https://img.shields.io/badge/pytest-83%20passed%20%7C%20100%25%20green-brightgreen.svg" alt="Pytest Passing"></a>
+  <a href="https://github.com/dev-bricks/app-rotator"><img src="https://img.shields.io/badge/pytest-87%20passed%20%7C%20100%25%20green-brightgreen.svg" alt="Pytest Passing"></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.11%20%7C%203.12%20%7C%203.13-blue.svg" alt="Python Versions"></a>
   <a href="https://github.com/dev-bricks/app-rotator"><img src="https://img.shields.io/badge/Platform-Windows-blue.svg" alt="Platform: Windows"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License: MIT"></a>
@@ -32,9 +32,10 @@
   <a href="https://astral.sh/ruff"><img src="https://img.shields.io/badge/Code%20Style-Ruff-000000.svg" alt="Code Style: Ruff"></a>
   <a href="https://github.com/dev-bricks"><img src="https://img.shields.io/badge/Org-dev--bricks-orange.svg" alt="Org: dev-bricks"></a>
   <a href="https://github.com/open-bricks"><img src="https://img.shields.io/badge/Umbrella-open--bricks-blueviolet.svg" alt="Umbrella: open-bricks"></a>
+  <a href="SKILL.md"><img src="https://img.shields.io/badge/Product%20Skill-SKILL.md-blue.svg" alt="Product Skill"></a>
   <a href="llms.txt"><img src="https://img.shields.io/badge/llms.txt-Ready-blue.svg" alt="LLM Context"></a>
-  <a href="MARKETING-LOG.txt"><img src="https://img.shields.io/badge/Verified-2026--11--07-informational.svg" alt="Verified Date"></a>
-  <a href="MARKETING-LOG.txt"><img src="https://img.shields.io/badge/Last%20Checked-2026--11--07-informational.svg" alt="Last Checked"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Verified-2026--12--06-informational.svg" alt="Verified Date"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Last%20Checked-2026--12--06-informational.svg" alt="Last Checked"></a>
 </p>
 
 ---
@@ -113,7 +114,7 @@ flowchart TD
     end
 
     subgraph IPC["2. IPC & State Persistence"]
-        Mailbox["Atomic Mailbox<br/>(%LOCALAPPDATA%/AppRotator/commands.jsonl)"]
+        Mailbox["Atomic Mailbox<br/>(%LOCALAPPDATA%/AppRotator/command.json)"]
         State["Atomic Engine State<br/>(%LOCALAPPDATA%/AppRotator/state.json)"]
         Events["Audit Log<br/>(events.jsonl)"]
         Lock["Single-Instance File Lock<br/>(app-rotator.lock)"]
@@ -176,7 +177,7 @@ flowchart TD
 ===================================================================================================
 [VIEW 2: IPC, LOCALAPPDATA MAILBOX & ATOMIC ENGINE STATE]
 +-------------------------------------------------------------------------------------------------+
-| Atomic Mailbox IPC: %LOCALAPPDATA%\AppRotator\commands.jsonl (play / pause / stop / reload)     |
+| Atomic Mailbox IPC: %LOCALAPPDATA%\AppRotator\command.json (play / pause / stop)          |
 | Persistent State WAL: %LOCALAPPDATA%\AppRotator\state.json (atomic os.replace, phase timer)     |
 | Audit Event Log: %LOCALAPPDATA%\AppRotator\events.jsonl (structured lifecycle audit trail)      |
 | Single-Instance Mutex: %LOCALAPPDATA%\AppRotator\app-rotator.lock (INV-LOCKFILE-07)             |
@@ -336,7 +337,7 @@ The desktop user interface is designed for zero intrusion and native responsiven
 | | Toolbar: [▲ Move Up]  [▼ Move Down]  [+ Add Custom Provider]  [- Remove]     | |
 |                                                                                   |
 | +-- Delegation & IPC Contracts -------------------------------------------------+ |
-| | Codex Controller Path: [ C:\_Local_DEV\scripts\codex_controller.exe         ] | |
+| | Codex Controller Path: [ %LOCALAPPDATA%\AppRotator\codex_controller.exe          ] | |
 | | Missing Controller   : (•) Block Fail-Closed   ( ) Skip Stage Safely          | |
 | +-------------------------------------------------------------------------------+ |
 |                                                                                   |
@@ -510,17 +511,19 @@ sequenceDiagram
 
 | Repository | Domain & Purpose | Integration with App Rotator |
 | :--- | :--- | :--- |
+| [safe-start-for-codex](https://github.com/dev-bricks/safe-start-for-codex) | Controlled Startup Gate for Codex Desktop | Direct delegation controller (`pause-all`, `stagger-resume`, `cancel`). |
+| [CareCenter-for-Codex](https://github.com/dev-bricks/CareCenter-for-Codex) | Local Codex Desktop Diagnostics & Repair | Keeps Codex Desktop caches and sessions healthy between rotations. |
+| [zombie-killer-tray](https://github.com/dev-bricks/zombie-killer-tray) | Conservative Orphan MCP & Server Cleanup | Cleans stale language-server processes during inter-app cooldown gaps. |
+| [automizer-for-claude-desktop](https://github.com/dev-bricks/automizer-for-claude-desktop) | Claude Desktop Scheduled-Task Utility | Coordinates scheduled Claude Desktop workloads within rotation windows. |
+| [automation-master](https://github.com/dev-bricks/automation-master) | Local Automation Scheduler & Orchestration | Coordinates headless background job schedules across workstations. |
 | [WikiStub-Seed](https://github.com/dev-bricks/WikiStub-Seed) | World-Building & Markdown Documentation Tools | Provides structured technical knowledge bases. |
-| [PrivacyMailDesk](https://github.com/dev-bricks/privacymaildesk) | Local-First Private Email Triage & Review | Zero-egress local communication desk. |
-| [githubbot](https://github.com/dev-bricks/githubbot) | Multi-Repository GitHub Ecosystem Orchestration | Manages releases, metadata parity, and CI hygiene. |
+| [githubbot-core](https://github.com/dev-bricks/githubbot-core) | Neutral GitHub Maintenance Core | Manages repository reports, issue triage, and exact-SHA review receipts. |
 | [system-auditor](https://github.com/ellmos-ai/system-auditor) | Multi-Host Audit Engine & Lock Governance | Audits file mutexes and multi-host synchronization status. |
 | [system-explorer](https://github.com/ellmos-ai/system-explorer) | Local System Introspection & Hardware Discovery | Inspects process memory, GPU utilization, and system thermals. |
 | [ellmos-controlcenter-mcp](https://github.com/ellmos-ai/ellmos-controlcenter-mcp) | Governance & Capability Routing Hub | Governs tool allocations and operational boundaries. |
-| [ellmos-delegation-authority](https://github.com/ellmos-ai/ellmos-delegation-authority) | Cryptographic Task Delegation Tokens | Provides receipt-based delegation for automated workflows. |
 | [sqlite-transit-sync](https://github.com/ellmos-ai/sqlite-transit-sync) | Zero-Conflict Database Synchronization | Manages atomic state sync across multi-host environments. |
 | [clip-storyboard-director](https://github.com/ellmos-ai/clip-storyboard-director) | Local-First AI Video Directing Pipeline | Heavy client benefited by scheduled time-sliced execution. |
 | [ellmos-voice-io](https://github.com/ellmos-ai/ellmos-voice-io) | Speech Synthesis & Audio Streaming Engine | Local audio engine managed in rotation. |
-| [automation-master](https://github.com/ellmos-ai/automation-master) | Enterprise Background Task Scheduling | Coordinates headless background job triggers. |
 | [ExplorerPro](https://github.com/file-bricks/ExplorerPro) | Tabbed Desktop File Manager | High-productivity file explorer for development assets. |
 | [ProSync](https://github.com/file-bricks/prosync) | Resilient File Mirroring & Backup Utility | Synchronizes project backups across local volumes. |
 | [CleanMarkdown](https://github.com/doc-bricks/cleanmarkdown) | Markdown Document Sanitizer & Linter | Normalizes markdown documentation and notes. |
@@ -555,6 +558,15 @@ app-rotator config-init
 app-rotator config-validate
 ```
 
+<p align="center">
+  <img src="assets/terminal-workflow.svg" alt="App Rotator CLI & Fail-Closed Readback Workflow" width="100%">
+</p>
+
+### Machine-Actionable Assistant Entry (Policy P-022)
+- [`SKILL.md`](SKILL.md) — self-contained product skill with CLI contract, exit codes, and readback checks.
+- [`llms.txt`](llms.txt) — canonical machine-readable index and Quick Install & Verification block.
+- [`llm.txt`](llm.txt) — compatibility pointer to `llms.txt` and `SKILL.md`.
+
 ### CLI Command Reference
 
 ```powershell
@@ -585,40 +597,58 @@ App Rotator configuration is stored under `%LOCALAPPDATA%\AppRotator\config.json
   "schema_version": 2,
   "enabled": false,
   "dry_run": true,
-  "cycle_pause_seconds": 300,
-  "default_gap_seconds": 60,
-  "overall_stop_seconds": 0,
-  "codex_controller": {
-    "executable": "",
-    "missing_behavior": "block",
-    "reactivation_spacing_seconds": 60
-  },
-  "providers": [
+  "inter_app_gap_seconds": 10.0,
+  "cycle_pause_seconds": 60.0,
+  "overall_stop_seconds": 14400.0,
+  "tick_seconds": 0.5,
+  "terminate_timeout_seconds": 8.0,
+  "apps": [
     {
-      "name": "Codex Desktop",
+      "id": "codex",
+      "label": "Codex Desktop",
+      "duration_seconds": 1800,
       "process_name": "ChatGPT.exe",
       "path_contains": "WindowsApps\\OpenAI.Codex_",
-      "aumid": "OpenAI.Codex_2p2nqsd0c76g0!App",
-      "duration_seconds": 1800,
-      "enabled": true
+      "path_exact": null,
+      "launch_type": "appsfolder",
+      "launch_value": "OpenAI.Codex_2p2nqsd0c76g0!App",
+      "launch_args": [],
+      "enabled": true,
+      "codex_safe_start": true
     },
     {
-      "name": "Claude Desktop",
+      "id": "claude",
+      "label": "Claude Desktop",
+      "duration_seconds": 1800,
       "process_name": "Claude.exe",
       "path_contains": "WindowsApps\\Claude_",
-      "aumid": "Claude_pzs8sxrjxfjjc!Claude",
-      "duration_seconds": 1800,
-      "enabled": true
+      "path_exact": null,
+      "launch_type": "appsfolder",
+      "launch_value": "Claude_pzs8sxrjxfjjc!Claude",
+      "launch_args": [],
+      "enabled": true,
+      "codex_safe_start": false
     },
     {
-      "name": "Antigravity",
-      "process_name": "Antigravity.exe",
-      "path_exact": "C:\\Users\\User\\AppData\\Local\\Programs\\Antigravity\\Antigravity.exe",
-      "executable": "C:\\Users\\User\\AppData\\Local\\Programs\\Antigravity\\Antigravity.exe",
+      "id": "antigravity",
+      "label": "Antigravity",
       "duration_seconds": 1800,
-      "enabled": false
+      "process_name": "Antigravity.exe",
+      "path_contains": null,
+      "path_exact": "%LOCALAPPDATA%\\Programs\\Antigravity\\Antigravity.exe",
+      "launch_type": "executable",
+      "launch_value": "%LOCALAPPDATA%\\Programs\\Antigravity\\Antigravity.exe",
+      "launch_args": [],
+      "enabled": true,
+      "codex_safe_start": false
     }
-  ]
+  ],
+  "codex_controller": {
+    "executable": "",
+    "reactivation_interval_seconds": 60.0,
+    "missing_behavior": "block",
+    "timeout_seconds": 20.0
+  }
 }
 ```
 
@@ -688,6 +718,9 @@ This software is made available free of charge without commercial compensation. 
 
 ### Security Response Commitment
 Security disclosures are governed by [SECURITY.md](SECURITY.md), providing a 48-hour response acknowledgment and a 5-business-day triage commitment.
+
+### Origin & Assistance Disclosure
+Concept & Sign-off: Geiger · Text assistance: LLM-assisted · Graphics: SVG-generated
 
 ---
 

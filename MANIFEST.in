@@ -1,0 +1,7 @@
+include LICENSE NOTICE README.md README_de.md CHANGELOG.md CONTRIBUTING.md CODE_OF_CONDUCT.md SECURITY.md
+include SKILL.md llms.txt llm.txt THIRD_PARTY_LICENSES.md THIRD_PARTY_LICENSES.txt pyproject.toml conftest.py
+recursive-include src *.py *.png *.ico
+recursive-include assets *.png *.svg
+recursive-include scripts *.ps1
+recursive-include tests *.py
+global-exclude __pycache__ *.py[cod] *.db *.sqlite* *.bak* MARKETING-LOG* .pytest_temp* .pytest_tmp*

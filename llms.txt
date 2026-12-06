@@ -9,14 +9,28 @@
 - Attribution: `NOTICE` (Lukas Geiger, dev-bricks, open-bricks)
 - Language: Python >= 3.11 (Microsoft Windows only)
 - Version: 0.2.3
-- Last-checked: 2026-11-07
+- Last-checked: 2026-12-06
+- Product Skill: `SKILL.md` (self-contained assistant usage guide, CLI contract, exit codes, and readback checks)
+- Compatibility Pointer: `llm.txt`
 - Entry points: `app-rotator` CLI (`run`, `tray`, `play`, `pause`, `stop`, `status`, `config-init`, `config-validate`)
-- State: `%LOCALAPPDATA%\AppRotator\state.json`, events in `events.jsonl`, single-instance file lock (`app-rotator.lock`)
+- State: `%LOCALAPPDATA%\AppRotator\state.json`, commands in `command.json`, events in `events.jsonl`, single-instance file lock (`app-rotator.lock`)
 - Security: `SECURITY.md` (100% Local-First, Fail-Closed, Path-Restricted, Non-Elevation `RunAsInvoker`, Zero Network Egress, 48h Response SLA & 5-Day Triage Guarantee)
 - Licenses: `THIRD_PARTY_LICENSES.md` (Level 1 SBOM, Invariant Cross-Reference Matrix, Pillow, psutil, pystray, pytest, ruff, setuptools), plain-text Level 1 SBOM companion inventory in `THIRD_PARTY_LICENSES.txt`
-- Marketing & Audit: `MARKETING-LOG.txt` (Pfad B Discoverability, 18-Point Bilingual Quick Navigation Parity, Four-View ASCII Architecture Topology Projection, System Tray & Settings UI Wireframe Blueprints, Target Personas, 10-Dimension Comparative Matrix, Dual Mermaid Architecture, 10 Governance Invariants, § 521 BGB Statutory Disclaimer, Ecosystem Parity)
 - CI: `.github/workflows/` (`tests.yml` Windows matrix across Python 3.11, 3.12, 3.13; `auto-assign.yml`, `label-sync.yml`, `stale.yml`, `welcome.yml`)
 - Documentation: `README.md` (EN), `README_de.md` (DE), `CONTRIBUTING.md` (EN/DE Guidelines & Plan D), `CODE_OF_CONDUCT.md` (Bilingual), `CHANGELOG.md`
+
+## Quick Install & Verification
+
+```powershell
+$env:PYTHONIOENCODING = "utf-8"
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+.\.venv\Scripts\app-rotator.exe config-init
+.\.venv\Scripts\app-rotator.exe config-validate
+.\.venv\Scripts\app-rotator.exe status
+.\.venv\Scripts\python.exe -m ruff check .
+.\.venv\Scripts\python.exe -m pytest -v
+```
 
 ## 10 Governance & Runtime Invariants
 
@@ -33,8 +47,10 @@
 
 ## Layout & Architecture
 
+- `SKILL.md` — standalone product skill (Policy P-022)
 - `src/app_rotator/` — engine, controller, processes, settings, tray, config
 - `src/app_rotator/assets/` — packaged high-resolution application icons
+- `assets/ui-architecture-preview.svg`, `assets/terminal-workflow.svg` — tray/GUI and CLI architecture previews
 - `scripts/install-desktop-shortcut.ps1` — unprivileged per-user desktop installer below `%LOCALAPPDATA%`
-- `tests/` — pytest test suite (83 passing contract & unit tests)
-- `tests/test_metadata.py` — automated metadata contract tests verifying PEP 621, URLs, badges, 18-point quick navigation, reciprocal dual HTML anchors, Four-View ASCII Topology, target personas, 10-dimension comparative matrix, Level 1 SBOM, dual Mermaid diagrams, 10 invariants, ecosystem matrix, licenses, and SECURITY SLAs
+- `tests/` — pytest test suite (87 passing contract & unit tests)
+- `tests/test_metadata.py` — automated metadata contract tests verifying PEP 621, URLs, badges, 18-point quick navigation, reciprocal dual HTML anchors, Four-View ASCII Topology, target personas, 10-dimension comparative matrix, Level 1 SBOM, dual Mermaid diagrams, 10 invariants, public ecosystem matrix, P-022 files, licenses, and SECURITY SLAs

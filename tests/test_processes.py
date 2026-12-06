@@ -20,7 +20,7 @@ def test_process_match_requires_name_and_restricted_path():
     spec = app()
     executable = r"C:\Program Files\WindowsApps\OpenAI.Codex_1\app\ChatGPT.exe"
     assert process_matches(spec, "ChatGPT.exe", executable)
-    assert not process_matches(spec, "codex.exe", r"C:\Users\x\npm\codex.exe")
+    assert not process_matches(spec, "codex.exe", r"C:\Users\test\npm\codex.exe")
     assert not process_matches(spec, "ChatGPT.exe", r"C:\Tools\ChatGPT.exe")
     assert not process_matches(spec, "ChatGPT.exe", None)
 

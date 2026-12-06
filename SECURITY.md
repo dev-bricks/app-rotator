@@ -7,12 +7,10 @@
 Wenn Sie eine Sicherheitslücke finden, melden Sie diese bitte verantwortungsvoll:
 
 1. **Kein öffentliches Issue eröffnen**
-2. **GitHub Private Vulnerability Reporting verwenden** (`Security` → `Advisories` → `New`)
+2. **Direkte E-Mail-Meldung verwenden (primärer Meldeweg):** `security@open-bricks.org`, `lukas@open-bricks.org` oder `support@lukasgeiger.com`
 3. Beschreibung, Reproduktionsschritte und potenzielle Auswirkungen angeben
 
-Falls Private Vulnerability Reporting noch nicht aktiviert ist, kontaktieren Sie
-die Maintainer direkt über GitHub oder die unten genannten E-Mail-Adressen und veröffentlichen Sie keine Details in einem
-öffentlichen Issue.
+Sofern GitHub Private Vulnerability Reporting in den Repository-Einstellungen aktiviert ist, steht ergänzend `Security` → `Advisories` zur Verfügung. Bitte veröffentlichen Sie keine Details in einem öffentlichen Issue.
 
 ### Geltungsbereich & Kern-Sicherheitsinvarianten
 
@@ -51,11 +49,10 @@ Dieses Tool führt sicherheitsrelevante lokale Desktop-Operationen auf Microsoft
 If you find a security vulnerability, please report it responsibly:
 
 1. **Do not open a public issue**
-2. **Use GitHub Private Vulnerability Reporting** (`Security` → `Advisories` → `New`)
+2. **Use direct email disclosure (primary channel):** `security@open-bricks.org`, `lukas@open-bricks.org`, or `support@lukasgeiger.com`
 3. Include a description, reproduction steps, and potential impact
 
-If private vulnerability reporting is not enabled yet, contact the maintainers
-through GitHub or via the email addresses below and do not publish details in a public issue.
+When GitHub Private Vulnerability Reporting is enabled in repository settings, `Security` → `Advisories` is also available as a secondary channel. Do not publish details in a public issue.
 
 ### Scope & Core Security Invariants
 
