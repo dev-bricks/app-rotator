@@ -518,12 +518,12 @@ sequenceDiagram
 | [automation-master](https://github.com/dev-bricks/automation-master) | Local Automation Scheduler & Orchestration | Coordinates headless background job schedules across workstations. |
 | [WikiStub-Seed](https://github.com/dev-bricks/WikiStub-Seed) | World-Building & Markdown Documentation Tools | Provides structured technical knowledge bases. |
 | [githubbot-core](https://github.com/dev-bricks/githubbot-core) | Neutral GitHub Maintenance Core | Manages repository reports, issue triage, and exact-SHA review receipts. |
-| [system-auditor](https://github.com/ellmos-ai/system-auditor) | Multi-Host Audit Engine & Lock Governance | Audits file mutexes and multi-host synchronization status. |
-| [system-explorer](https://github.com/ellmos-ai/system-explorer) | Local System Introspection & Hardware Discovery | Inspects process memory, GPU utilization, and system thermals. |
-| [ellmos-controlcenter-mcp](https://github.com/ellmos-ai/ellmos-controlcenter-mcp) | Governance & Capability Routing Hub | Governs tool allocations and operational boundaries. |
-| [sqlite-transit-sync](https://github.com/ellmos-ai/sqlite-transit-sync) | Zero-Conflict Database Synchronization | Manages atomic state sync across multi-host environments. |
-| [clip-storyboard-director](https://github.com/ellmos-ai/clip-storyboard-director) | Local-First AI Video Directing Pipeline | Heavy client benefited by scheduled time-sliced execution. |
-| [ellmos-voice-io](https://github.com/ellmos-ai/ellmos-voice-io) | Speech Synthesis & Audio Streaming Engine | Local audio engine managed in rotation. |
+| [system-auditor](https://github.com/open201miles/system-auditor) | Multi-Host Audit Engine & Lock Governance | Audits file mutexes and multi-host synchronization status. |
+| [system-explorer](https://github.com/open201miles/system-explorer) | Local System Introspection & Hardware Discovery | Inspects process memory, GPU utilization, and system thermals. |
+| [ellmos-controlcenter-mcp](https://github.com/open201miles/controlcenter-mcp) | Governance & Capability Routing Hub | Governs tool allocations and operational boundaries. |
+| [sqlite-transit-sync](https://github.com/open201miles/sqlite-transit-sync) | Zero-Conflict Database Synchronization | Manages atomic state sync across multi-host environments. |
+| [clip-storyboard-director](https://github.com/open201miles/clip-storyboard-director) | Local-First AI Video Directing Pipeline | Heavy client benefited by scheduled time-sliced execution. |
+| [ellmos-voice-io](https://github.com/open201miles/201miles-voice-io) | Speech Synthesis & Audio Streaming Engine | Local audio engine managed in rotation. |
 | [ExplorerPro](https://github.com/file-bricks/ExplorerPro) | Tabbed Desktop File Manager | High-productivity file explorer for development assets. |
 | [ProSync](https://github.com/file-bricks/prosync) | Resilient File Mirroring & Backup Utility | Synchronizes project backups across local volumes. |
 | [CleanMarkdown](https://github.com/doc-bricks/cleanmarkdown) | Markdown Document Sanitizer & Linter | Normalizes markdown documentation and notes. |
