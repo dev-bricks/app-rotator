@@ -1,0 +1,5 @@
+# App Rotator — Compatibility Pointer
+
+Canonical machine-readable index: [`llms.txt`](llms.txt)
+Product skill for AI assistants: [`SKILL.md`](SKILL.md)
+Repository: https://github.com/dev-bricks/app-rotator

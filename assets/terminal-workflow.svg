@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 520" width="100%" height="100%">
+  <defs>
+    <linearGradient id="termBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1220" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <linearGradient id="termAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#34d399" />
+    </linearGradient>
+  </defs>
+
+  <rect width="880" height="520" rx="14" fill="url(#termBg)" />
+  <rect x="1" y="1" width="878" height="518" rx="13" fill="none" stroke="#334155" stroke-width="1.5" />
+
+  <!-- Title Bar -->
+  <rect x="1" y="1" width="878" height="40" rx="13" fill="#1e293b" />
+  <rect x="1" y="28" width="878" height="13" fill="#1e293b" />
+  <circle cx="24" cy="21" r="6" fill="#ef4444" />
+  <circle cx="44" cy="21" r="6" fill="#f59e0b" />
+  <circle cx="64" cy="21" r="6" fill="#22c55e" />
+  <text x="86" y="25" fill="#e2e8f0" font-family="'Cascadia Code', Consolas, 'Courier New', monospace" font-size="13" font-weight="600">PowerShell — app-rotator CLI &amp; Fail-Closed Readback Workflow (v0.2.3)</text>
+  <rect x="708" y="9" width="152" height="22" rx="5" fill="#064e3b" stroke="#34d399" stroke-width="1" />
+  <text x="784" y="24" fill="#34d399" font-family="'Cascadia Code', Consolas, monospace" font-size="11" font-weight="600" text-anchor="middle">RunAsInvoker • Zero-Egress</text>
+
+  <!-- Terminal Body -->
+  <g transform="translate(24, 62)" font-family="'Cascadia Code', Consolas, 'Courier New', monospace" font-size="12.5">
+    <text x="0" y="16" fill="#64748b"># 1. Initialize fail-closed default config (enabled: false, dry_run: true) and validate schema v2</text>
+    <text x="0" y="38" fill="#38bdf8">PS&gt;</text>
+    <text x="32" y="38" fill="#f8fafc">app-rotator config-init</text>
+    <text x="0" y="58" fill="#94a3b8">%LOCALAPPDATA%\AppRotator\config.json</text>
+
+    <text x="0" y="84" fill="#38bdf8">PS&gt;</text>
+    <text x="32" y="84" fill="#f8fafc">app-rotator config-validate</text>
+    <text x="0" y="104" fill="#34d399">valid</text>
+
+    <text x="0" y="136" fill="#64748b"># 2. Inspect atomic RuntimeState snapshot before sending IPC commands</text>
+    <text x="0" y="158" fill="#38bdf8">PS&gt;</text>
+    <text x="32" y="158" fill="#f8fafc">app-rotator status</text>
+    <text x="0" y="178" fill="#cbd5e1">{</text>
+    <text x="16" y="196" fill="#cbd5e1">"status": <tspan fill="#fbbf24">"stopped"</tspan>, "phase": <tspan fill="#fbbf24">"app"</tspan>, "app_index": <tspan fill="#38bdf8">0</tspan>, "remaining_seconds": <tspan fill="#38bdf8">0.0</tspan>,</text>
+    <text x="16" y="214" fill="#cbd5e1">"active_elapsed_seconds": <tspan fill="#38bdf8">0.0</tspan>, "last_command_id": <tspan fill="#38bdf8">0</tspan>, "blocked_reason": <tspan fill="#94a3b8">null</tspan></text>
+    <text x="0" y="232" fill="#cbd5e1">}</text>
+
+    <text x="0" y="264" fill="#64748b"># 3. Enqueue atomic mailbox commands to command.json (play / pause / stop)</text>
+    <text x="0" y="286" fill="#38bdf8">PS&gt;</text>
+    <text x="32" y="286" fill="#f8fafc">app-rotator play</text>
+    <text x="0" y="306" fill="#34d399">{"sent": "play", "command_id": 1}</text>
+
+    <text x="0" y="332" fill="#38bdf8">PS&gt;</text>
+    <text x="32" y="332" fill="#f8fafc">app-rotator pause</text>
+    <text x="0" y="352" fill="#fbbf24">{"sent": "pause", "command_id": 2}</text>
+
+    <text x="0" y="384" fill="#64748b"># 4. Launch tray UI or run verification suite</text>
+    <text x="0" y="406" fill="#38bdf8">PS&gt;</text>
+    <text x="32" y="406" fill="#f8fafc">app-rotator tray</text>
+    <text x="200" y="406" fill="#94a3b8"># acquires app-rotator.lock, opens pystray menu + Tkinter settings</text>
+
+    <rect x="0" y="424" width="832" height="22" rx="4" fill="#0f172a" stroke="#1e293b" />
+    <text x="10" y="439" fill="#34d399">PASS</text>
+    <text x="52" y="439" fill="#cbd5e1">ruff check: 0 issues  •  compileall: clean  •  pytest: 100% passing (Windows Python 3.11–3.13)</text>
+  </g>
+</svg>

@@ -4,6 +4,15 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Discoverability, Policy P-022, Public Link Audit & Terminal Workflow Preview (Pfad B, 2026-12-06)
+- Added Policy P-022 machine-actionable documentation (`SKILL.md` product skill, `llm.txt` compatibility pointer, `MANIFEST.in` source distribution rules, and updated `llms.txt` with verified Quick Install & Verification steps and `command.json` IPC details).
+- Designed and embedded dark terminal workflow vector preview `assets/terminal-workflow.svg` in Section 13 (`README.md` and `README_de.md`), keeping `assets/banner.png` and `assets/ui-architecture-preview.svg` intact.
+- Fixed factual schema inaccuracies in Section 14 (`apps` array, `inter_app_gap_seconds`, `reactivation_interval_seconds`, `%LOCALAPPDATA%` Antigravity path, and `command.json` IPC file name) and corrected `pyproject.toml` keyword `pyside6` -> `pystray` (20 keywords preserved).
+- Audited all Section 12 sibling links against live public GitHub visibility: removed 404/private links (`privacymaildesk`, `githubbot`, `ellmos-delegation-authority`), fixed `dev-bricks/automation-master`, and added public `dev-bricks` siblings (`safe-start-for-codex`, `CareCenter-for-Codex`, `zombie-killer-tray`, `automizer-for-claude-desktop`, `githubbot-core`).
+- Anchored pytest `basetemp` CWD-independently in root `conftest.py` (`config.rootpath / ".pytest_temp"`) and removed relative `--basetemp=.pytest_temp` from `pyproject.toml`.
+- Untracked internal `MARKETING-LOG.txt` via `git rm --cached`, hardened `.gitignore` Data-Gate patterns, added AI attribution disclosure in Section 18, synchronized badges (`pytest-87 passed`, `2026-12-06`), and expanded `tests/test_metadata.py` contract tests.
+- Strictly preserved frozen version `0.2.3` per `T-20260920-167562623`.
+
 ### CI-Matrix-Härtung, Community Health, Dependabot Security & Level 1 SBOM Re-Audit (Pfad A, 2026-11-07)
 - Provisioned security-only `.github/dependabot.yml` (pip and github-actions ecosystems, weekly schedule, open-pull-requests-limit: 0, grouped security updates) to enable automated vulnerability monitoring without unsolicited version bumps.
 - Added bilingual `CODE_OF_CONDUCT.md` (Contributor Covenant v2.1, DE/EN) with verified maintainer contact addresses and link to GitHub Private Vulnerability Reporting.
@@ -44,7 +53,7 @@ All notable changes to this project are documented here.
 ### Repository-Hygiene, Bilingual Contributing Parity & Level 1 SBOM Re-Audit (Pfad A, 2026-10-03)
 - Expanded `CONTRIBUTING.md` to comprehensive bilingual EN/DE reference standard:
   - Specified all 10 Governance and Runtime Invariants (`INV-LOCAL-01` through `INV-SLA-10`).
-  - Documented Plan D Local Development Workflow (`C:\_Local_DEV\repos\app-rotator` Source of Truth).
+  - Documented Plan D Local Development Workflow (`<LOCAL_DEV_REPOS>/app-rotator` Source of Truth).
   - Codified strict Version Freeze Discipline (`T-20260920-167562623`) maintaining version `0.2.3`.
   - Detailed pre-commit quality gates (`pytest`, `ruff check`, `compileall`, `git diff --check`, `git diff -G"version"`).
   - Formalized German statutory liability limitation disclaimer (§ 521 BGB *Gefälligkeitsrecht*) and Zero-Copyleft guarantee on user workloads.
@@ -99,7 +108,7 @@ All notable changes to this project are documented here.
 - Added automated community lifecycle workflows:
   - `.github/workflows/stale.yml` (`actions/stale@v9`, daily cron `30 1 * * *`, `timeout-minutes: 10`, least-privilege permissions `issues: write`, `pull-requests: write`).
   - `.github/workflows/welcome.yml` (`actions/first-interaction@v3`, `timeout-minutes: 5`, concurrency `cancel-in-progress: true`, least-privilege permissions `issues: write`, `pull-requests: write`).
-- Hardened `.gitignore` against multi-host sync conflicts (`*conflicted copy*`, `* (Kopie)*`, `* (Copy)*`, `*-WORKSTATION*`, `*-WORKSTATION-LG*`, `*-LAPTOP*`, `*-ASUS*`, `*-ASUS-GEI*`, `*-Mac Studio*`, `*-MacBook*`), canonical lockfiles (`LOCK`, `LOCK.*`, `LOCK*.txt`, `LOCK.user.*`, `LOCK.until.*`, `LOCK.condition.*`, `LOCK.permissions.json`, `.automation-lock`), and package lock preservation (`!package-lock.json`).
+- Hardened `.gitignore` against multi-host sync conflicts (`*conflicted copy*`, `* (Kopie)*`, `* (Copy)*`, and host-suffixed sync patterns), canonical lockfiles (`LOCK`, `LOCK.*`, `LOCK*.txt`, `LOCK.user.*`, `LOCK.until.*`, `LOCK.condition.*`, `LOCK.permissions.json`, `.automation-lock`), and package lock preservation (`!package-lock.json`).
 - Standardized PEP 621 packaging and tooling in `pyproject.toml`:
   - Added standard `license-files = ["LICENSE", "THIRD_PARTY_LICENSES.md"]`.
   - Configured pytest `minversion = "7.0"` and explicit `norecursedirs`.

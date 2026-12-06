@@ -79,9 +79,19 @@ LOCK.reviewer.*
 uv.lock
 !package-lock.json
 
-# Internal control files
+# Internal control files & agent logs
 TASKPLAN_*.md
 TASKPLAN_STATUS_*.md
+MARKETING-LOG.txt
+MARKETING-LOG.md
+TO-DECIDE-USER*
+inbox_config*
+*.db
+*.sqlite*
+*.bachdb*
+*export*.csv
+*dump*
+data/temp/
 
 # IDE & OS artifacts
 .idea/

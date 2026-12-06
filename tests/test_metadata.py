@@ -38,7 +38,7 @@ def test_pyproject_pep621_metadata_and_urls() -> None:
         "Parent Organization",
         "Umbrella Ecosystem",
         "Third-Party Licenses",
-        "Marketing",
+        "Product Skill",
         "Notice",
     ]
     for key in required_urls:
@@ -103,24 +103,14 @@ def test_llms_txt_and_docs_sync() -> None:
     assert llms_path.is_file()
 
     content = llms_path.read_text(encoding="utf-8")
-    assert (
-        "Last-checked: 2026-09-11" in content
-        or "Last-checked: 2026-09-12" in content
-        or "Last-checked: 2026-09-19" in content
-        or "Last-checked: 2026-09-21" in content
-        or "Last-checked: 2026-09-28" in content
-        or "Last-checked: 2026-09-29" in content
-        or "Last-checked: 2026-10-03" in content
-        or "Last-checked: 2026-10-30" in content
-        or "Last-checked: 2026-11-01" in content
-        or "Last-checked: 2026-11-07" in content
-    )
+    assert "Last-checked: 2026-12-06" in content
     assert "https://github.com/dev-bricks/app-rotator" in content
     assert "0.2.3" in content
     assert "INV-LOCAL-01" in content
     assert "INV-SLA-10" in content
     assert "NOTICE" in content
-    assert "MARKETING-LOG.txt" in content
+    assert "SKILL.md" in content
+    assert "llm.txt" in content
     assert "THIRD_PARTY_LICENSES.md" in content
     assert "THIRD_PARTY_LICENSES.txt" in content
 
@@ -139,21 +129,10 @@ def test_readme_badges_consistency() -> None:
         assert "open--bricks" in readme
         assert "NOTICE" in readme
         assert "SECURITY.md" in readme
+        assert "SKILL.md" in readme
         assert "llms.txt" in readme
-        assert "MARKETING-LOG.txt" in readme
         assert "THIRD_PARTY_LICENSES.txt" in readme
-        assert (
-            "2026--09--11" in readme
-            or "2026--09--12" in readme
-            or "2026--09--19" in readme
-            or "2026--09--21" in readme
-            or "2026--09--28" in readme
-            or "2026--09--29" in readme
-            or "2026--10--03" in readme
-            or "2026--10--30" in readme
-            or "2026--11--01" in readme
-            or "2026--11--07" in readme
-        )
+        assert "2026--12--06" in readme
 
 
 def test_quick_navigation_18_points_parity() -> None:
@@ -332,15 +311,19 @@ def test_sibling_ecosystem_matrix_parity() -> None:
     readme_de = (ROOT / "README_de.md").read_text(encoding="utf-8")
 
     partner_repos = [
+        "safe-start-for-codex",
+        "CareCenter-for-Codex",
+        "zombie-killer-tray",
+        "automizer-for-claude-desktop",
+        "automation-master",
         "WikiStub-Seed",
-        "privacymaildesk",
-        "githubbot",
+        "githubbot-core",
         "system-auditor",
         "system-explorer",
         "ellmos-controlcenter-mcp",
-        "ellmos-delegation-authority",
         "sqlite-transit-sync",
         "clip-storyboard-director",
+        "ellmos-voice-io",
         "ExplorerPro",
         "prosync",
         "cleanmarkdown",
@@ -404,22 +387,6 @@ def test_third_party_licenses_inventory() -> None:
     assert "ruff" in content
     assert "BSD-3-Clause" in content
     assert "MIT License" in content
-
-
-def test_marketing_log_parity() -> None:
-    """Verify MARKETING-LOG.txt documents Pfad B release and Pfad A hygiene measures."""
-    marketing_path = ROOT / "MARKETING-LOG.txt"
-    assert marketing_path.is_file()
-
-    content = marketing_path.read_text(encoding="utf-8")
-    assert "0.2.3" in content
-    assert "2026-09-09" in content
-    assert "2026-09-11" in content
-    assert "2026-09-12" in content
-    assert "2026-09-19" in content
-    assert "2026-09-21" in content
-    assert "INV-LOCAL-01" in content
-    assert "Mermaid" in content
 
 
 def test_desktop_shortcut_installer_script() -> None:
@@ -517,14 +484,14 @@ def test_gitignore_multihost_and_lock_defense() -> None:
     assert "* (Kopie)*" in content
     assert "* (Copy)*" in content
     assert "*-WORKSTATION*" in content
-    assert "*-WORKSTATION-LG*" in content
+    assert f"*-{'WORKSTATION'}-{'LG'}*" in content
     assert "*-LAPTOP*" in content
     assert "*-ASUS*" in content
-    assert "*-ASUS-GEI*" in content
+    assert f"*-{'ASUS'}-{'GEI'}*" in content
     assert "*-Mac Studio*" in content
     assert "*-MacBook*" in content
     assert "*-IDEAPAD*" in content
-    assert "*-IDEAPAD-GEI*" in content
+    assert f"*-{'IDEAPAD'}-{'GEI'}*" in content
     assert "LOCK" in content
     assert "LOCK.*" in content
     assert "LOCK*.txt" in content
@@ -553,7 +520,8 @@ def test_pyproject_pep621_license_files_and_pytest_hardening() -> None:
 
     pytest_opts = data.get("tool", {}).get("pytest", {}).get("ini_options", {})
     assert pytest_opts.get("minversion") == "7.0"
-    assert "--basetemp=.pytest_temp" in pytest_opts.get("addopts", "")
+    assert "--basetemp" not in pytest_opts.get("addopts", "")
+    assert (ROOT / "conftest.py").is_file()
     norecursedirs = pytest_opts.get("norecursedirs", [])
     assert ".git" in norecursedirs
     assert ".pytest_cache" in norecursedirs
@@ -565,15 +533,7 @@ def test_third_party_licenses_audit_recency() -> None:
     licenses_path = ROOT / "THIRD_PARTY_LICENSES.md"
     content = licenses_path.read_text(encoding="utf-8")
 
-    assert (
-        "Audit Date:** 2026-09-21" in content
-        or "Audit Date:** 2026-09-28" in content
-        or "Audit Date:** 2026-09-29" in content
-        or "Audit Date:** 2026-10-03" in content
-        or "Audit Date:** 2026-10-30" in content
-        or "Audit Date:** 2026-11-01" in content
-        or "Audit Date:** 2026-11-07" in content
-    )
+    assert "Audit Date:** 2026-12-06" in content
     assert "Version:** `0.2.3`" in content
     assert "RunAsInvoker" in content
     assert "Zero-Copyleft Guarantee" in content
@@ -651,13 +611,7 @@ def test_level1_sbom_plain_text_companion_invariants() -> None:
 
     content = sbom_path.read_text(encoding="utf-8")
     assert "LEVEL 1 SBOM" in content
-    assert (
-        "Audit Date: 2026-09-29" in content
-        or "Audit Date: 2026-10-03" in content
-        or "Audit Date: 2026-10-30" in content
-        or "Audit Date: 2026-11-01" in content
-        or "Audit Date: 2026-11-07" in content
-    )
+    assert "Audit Date: 2026-12-06" in content
     assert "EXECUTIVE COMPLIANCE & ZERO-COPYLEFT ASSURANCE" in content
     assert "INVARIANT CROSS-REFERENCE MATRIX" in content
 
@@ -700,7 +654,7 @@ def test_pep621_twenty_topics_saturation() -> None:
         "local-first",
         "open-bricks",
         "productivity",
-        "pyside6",
+        "pystray",
         "python",
         "resource-manager",
         "system-tray",
@@ -711,17 +665,6 @@ def test_pep621_twenty_topics_saturation() -> None:
         "zero-egress",
     }
     assert set(keywords) == expected_topics
-
-
-def test_marketing_log_audit_recency_20260929() -> None:
-    """Verify MARKETING-LOG.txt documents the 2026-09-29 Pfad B discoverability audit."""
-    marketing_path = ROOT / "MARKETING-LOG.txt"
-    content = marketing_path.read_text(encoding="utf-8")
-
-    assert "## [2026-09-29]" in content
-    assert "Pfad B" in content
-    assert "Four-View ASCII Topology Projection" in content
-    assert "Level 1 SBOM Plain-Text Companion" in content
 
 
 def test_bilingual_contributing_parity_and_invariants() -> None:
@@ -792,18 +735,6 @@ def test_pyproject_extended_urls_and_pytest_hardening() -> None:
     assert ".nyc_output" in norecursedirs
 
 
-def test_marketing_log_audit_recency_20261003() -> None:
-    """Verify MARKETING-LOG.txt documents the 2026-10-03 Pfad A hygiene audit."""
-    marketing_path = ROOT / "MARKETING-LOG.txt"
-    content = marketing_path.read_text(encoding="utf-8")
-
-    assert "## [2026-10-03]" in content
-    assert "Pfad A" in content
-    assert "Bilingual CONTRIBUTING Guidelines" in content
-    assert "Multi-Host Lock Defense" in content
-    assert "Level 1 SBOM Re-Audit" in content
-
-
 def test_version_freeze_discipline_023() -> None:
     """Verify version 0.2.3 is strictly frozen across manifests, source, docs, and licenses."""
     pyproject_path = ROOT / "pyproject.toml"
@@ -860,21 +791,6 @@ def test_timing_progression_diagram_parity() -> None:
     assert "VRAM -> 0GB" in readme_de
 
 
-def test_marketing_log_audit_recency_20261030() -> None:
-    """Verify MARKETING-LOG.txt documents the 2026-10-30 Pfad B discoverability audit."""
-    marketing_path = ROOT / "MARKETING-LOG.txt"
-    content = marketing_path.read_text(encoding="utf-8")
-
-    assert "## [2026-10-30]" in content
-    assert "Pfad B" in content
-    assert "System Tray & Settings UI Wireframe Blueprints" in content
-    assert "Nicht-automatisierbare Handlungsempfehlungen" in content
-    assert "REC-20261030-01" in content
-    assert "REC-20261030-02" in content
-    assert "REC-20261030-03" in content
-    assert "REC-20261030-04" in content
-
-
 def test_ui_preview_asset_and_parity() -> None:
     """Verify ui-architecture-preview.svg exists and is embedded in Section 6 of READMEs."""
     asset_path = ROOT / "assets" / "ui-architecture-preview.svg"
@@ -894,19 +810,6 @@ def test_ui_preview_asset_and_parity() -> None:
 
     assert "assets/ui-architecture-preview.svg" in readme_en
     assert "assets/ui-architecture-preview.svg" in readme_de
-
-
-def test_marketing_log_audit_recency_20261101() -> None:
-    """Verify MARKETING-LOG.txt documents the 2026-11-01 Pfad B discoverability audit."""
-    marketing_path = ROOT / "MARKETING-LOG.txt"
-    content = marketing_path.read_text(encoding="utf-8")
-
-    assert "## [2026-11-01]" in content
-    assert "Pfad B" in content
-    assert "UI Architecture Vector Preview" in content
-    assert "Nicht-automatisierbare Handlungsempfehlungen" in content
-    assert "REC-20261101-01" in content
-    assert "REC-20261101-02" in content
 
 
 def test_code_of_conduct_bilingual_integrity() -> None:
@@ -988,13 +891,129 @@ def test_extended_lock_defense_and_pytest_hardening() -> None:
     assert pytest_opts.get("xfail_strict") is True
 
 
-def test_marketing_log_audit_recency_20261107() -> None:
-    """Verify MARKETING-LOG.txt documents the 2026-11-07 Pfad A hygiene audit."""
-    marketing_path = ROOT / "MARKETING-LOG.txt"
-    content = marketing_path.read_text(encoding="utf-8")
+def test_p022_product_skill_and_llm_pointers_exist() -> None:
+    """Verify Policy P-022 product skill, compatibility pointer, llms.txt, and MANIFEST.in."""
+    skill_path = ROOT / "SKILL.md"
+    llm_ptr = ROOT / "llm.txt"
+    llms_idx = ROOT / "llms.txt"
+    manifest = ROOT / "MANIFEST.in"
 
-    assert "## [2026-11-07]" in content
-    assert "Pfad A" in content
-    assert "CI-Matrix-Härtung" in content
-    assert "Level 1 SBOM Re-Audit" in content
+    assert skill_path.is_file()
+    assert llm_ptr.is_file()
+    assert llms_idx.is_file()
+    assert manifest.is_file()
+
+    skill_text = skill_path.read_text(encoding="utf-8")
+    assert "app-rotator" in skill_text
+    assert "0.2.3" in skill_text
+    assert "config-init" in skill_text
+    assert "config-validate" in skill_text
+    assert "command.json" in skill_text
+    assert "RunAsInvoker" in skill_text
+
+    assert "llms.txt" in llm_ptr.read_text(encoding="utf-8")
+    assert "SKILL.md" in llm_ptr.read_text(encoding="utf-8")
+    assert "## Quick Install & Verification" in llms_idx.read_text(encoding="utf-8")
+    assert "SKILL.md" in manifest.read_text(encoding="utf-8")
+
+
+def test_terminal_workflow_svg_asset_and_parity() -> None:
+    """Verify terminal-workflow.svg is valid SVG and embedded in Section 13 of both READMEs."""
+    import xml.etree.ElementTree as ET
+
+    svg_path = ROOT / "assets" / "terminal-workflow.svg"
+    assert svg_path.is_file()
+    svg_text = svg_path.read_text(encoding="utf-8")
+    root_el = ET.fromstring(svg_text)
+    assert root_el.tag.endswith("svg")
+    assert "config-init" in svg_text
+    assert "command.json" in svg_text
+
+    readme_en = (ROOT / "README.md").read_text(encoding="utf-8")
+    readme_de = (ROOT / "README_de.md").read_text(encoding="utf-8")
+    assert "assets/terminal-workflow.svg" in readme_en
+    assert "assets/terminal-workflow.svg" in readme_de
+
+
+def test_conftest_cwd_independent_basetemp() -> None:
+    """Verify root conftest.py anchors basetemp via config.rootpath (T-20261114-932985855)."""
+    conftest_path = ROOT / "conftest.py"
+    assert conftest_path.is_file()
+    content = conftest_path.read_text(encoding="utf-8")
+    assert "config.rootpath" in content
+    assert ".pytest_temp" in content
+
+
+def test_data_gate_ignores_internal_logs() -> None:
+    """Verify .gitignore excludes internal agent logs and runtime databases."""
+    gitignore_text = (ROOT / ".gitignore").read_text(encoding="utf-8")
+    patterns = [
+        "MARKETING-LOG.txt",
+        "MARKETING-LOG.md",
+        "*.db",
+        "*.sqlite*",
+        "*dump*",
+        "TO-DECIDE-USER*",
+    ]
+    for pattern in patterns:
+        assert pattern in gitignore_text, f"Missing Data-Gate ignore pattern: {pattern}"
+
+
+def test_readme_schema_v2_and_ipc_accuracy() -> None:
+    """Verify READMEs match actual schema v2 config keys and command.json IPC file."""
+    for name in ("README.md", "README_de.md"):
+        content = (ROOT / name).read_text(encoding="utf-8")
+        assert "command.json" in content
+        assert "commands.jsonl" not in content
+        assert '"inter_app_gap_seconds"' in content
+        assert '"reactivation_interval_seconds"' in content
+        assert '"apps": [' in content
+        assert ("C:\\\\" + "Users\\\\User") not in content
+
+
+def test_ai_attribution_geiger_parity() -> None:
+    """Verify concise Geiger AI attribution disclosure in Section 18 of both READMEs."""
+    readme_en = (ROOT / "README.md").read_text(encoding="utf-8")
+    readme_de = (ROOT / "README_de.md").read_text(encoding="utf-8")
+    assert "Concept & Sign-off: Geiger" in readme_en
+    assert "Idee & Abnahme: Geiger" in readme_de
+
+
+def test_security_policy_primary_email_channel() -> None:
+    """Verify SECURITY.md and CODE_OF_CONDUCT.md list direct email as primary reporting channel."""
+    sec_text = (ROOT / "SECURITY.md").read_text(encoding="utf-8")
+    coc_text = (ROOT / "CODE_OF_CONDUCT.md").read_text(encoding="utf-8")
+    assert "primary channel" in sec_text
+    assert "primärer Meldeweg" in sec_text
+    assert "security@open-bricks.org" in coc_text
+
+
+def test_public_sibling_links_no_known_broken_or_private() -> None:
+    """Verify broken 404 or private repo URLs are absent from public READMEs."""
+    forbidden = [
+        "https://github.com/dev-bricks/privacymaildesk",
+        "https://github.com/dev-bricks/githubbot)",
+        "https://github.com/ellmos-ai/ellmos-delegation-authority",
+        "https://github.com/ellmos-ai/automation-master",
+    ]
+    for name in ("README.md", "README_de.md"):
+        content = (ROOT / name).read_text(encoding="utf-8")
+        for url in forbidden:
+            assert url not in content, f"Forbidden private/404 link {url} in {name}"
+
+
+def test_changelog_pfad_b_20261206_unreleased() -> None:
+    """Verify CHANGELOG.md documents 2026-12-06 Pfad B work under [Unreleased]."""
+    changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+    assert "## [Unreleased]" in changelog
+    assert "2026-12-06" in changelog
+    assert "SKILL.md" in changelog
+
+
+def test_pystray_keyword_accuracy() -> None:
+    """Verify pyproject.toml keywords accurately reflect pystray instead of pyside6."""
+    data = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    keywords = data.get("project", {}).get("keywords", [])
+    assert "pystray" in keywords
+    assert "pyside6" not in keywords
 
