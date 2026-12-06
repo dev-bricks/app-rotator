@@ -518,12 +518,12 @@ sequenceDiagram
 | [automation-master](https://github.com/dev-bricks/automation-master) | Lokaler Automations-Scheduler & Orchestrierung | Koordiniert automatisierte Hintergrundprozesse auf Workstations. |
 | [WikiStub-Seed](https://github.com/dev-bricks/WikiStub-Seed) | Strukturierte Markdown-Wissensbasen | Liefert strukturierte Dokumentationsmodelle. |
 | [githubbot-core](https://github.com/dev-bricks/githubbot-core) | Neutraler GitHub-Wartungskern | Verwaltet Repository-Berichte, Issue-Triage und Review-Receipts. |
-| [system-auditor](https://github.com/ellmos-ai/system-auditor) | Multi-Host Audit-Engine & Lock-Governance | Überwacht Mutexe und Multi-Host-Synchronisation. |
-| [system-explorer](https://github.com/ellmos-ai/system-explorer) | System-Introspektion & Hardware-Analyse | Analysiert Prozess-Speicher, GPU-Auslastung und Thermik. |
-| [ellmos-controlcenter-mcp](https://github.com/ellmos-ai/ellmos-controlcenter-mcp) | MCP-Governance & Tool-Routing | Koordiniert Schnittstellen und Berechtigungen. |
-| [sqlite-transit-sync](https://github.com/ellmos-ai/sqlite-transit-sync) | Konfliktfreie SQLite-Synchronisation | Verwaltet atomaren Datenbankabgleich in Flotten. |
-| [clip-storyboard-director](https://github.com/ellmos-ai/clip-storyboard-director) | Lokale AI-Video-Regie-Pipeline | Profitiert als Schwergewicht von Time-Slicing. |
-| [ellmos-voice-io](https://github.com/ellmos-ai/ellmos-voice-io) | Sprachsynthese & Audio-Streaming | Lokaler Sprachdienst im Rotationszyklus. |
+| [system-auditor](https://github.com/open201miles/system-auditor) | Multi-Host Audit-Engine & Lock-Governance | Überwacht Mutexe und Multi-Host-Synchronisation. |
+| [system-explorer](https://github.com/open201miles/system-explorer) | System-Introspektion & Hardware-Analyse | Analysiert Prozess-Speicher, GPU-Auslastung und Thermik. |
+| [ellmos-controlcenter-mcp](https://github.com/open201miles/controlcenter-mcp) | MCP-Governance & Tool-Routing | Koordiniert Schnittstellen und Berechtigungen. |
+| [sqlite-transit-sync](https://github.com/open201miles/sqlite-transit-sync) | Konfliktfreie SQLite-Synchronisation | Verwaltet atomaren Datenbankabgleich in Flotten. |
+| [clip-storyboard-director](https://github.com/open201miles/clip-storyboard-director) | Lokale AI-Video-Regie-Pipeline | Profitiert als Schwergewicht von Time-Slicing. |
+| [ellmos-voice-io](https://github.com/open201miles/201miles-voice-io) | Sprachsynthese & Audio-Streaming | Lokaler Sprachdienst im Rotationszyklus. |
 | [ExplorerPro](https://github.com/file-bricks/ExplorerPro) | Dateimanager mit Tabs | Produktive Dateiverwaltung für Projekt-Assets. |
 | [ProSync](https://github.com/file-bricks/prosync) | Robuste Datei-Spiegelung & Backup | Sichert Projektstände über lokale Laufwerke. |
 | [CleanMarkdown](https://github.com/doc-bricks/cleanmarkdown) | Markdown-Sanitizer & Linter | Bereinigt Markdown-Notizen und Dokumente. |
